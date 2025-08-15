@@ -3263,7 +3263,7 @@ static u64 construct_eptp(hpa_t root_hpa)
 	return eptp;
 }
 
-static void vmx_flush_tlb_ept_root(hpa_t root_hpa)
+void noinline vmx_flush_tlb_ept_root(hpa_t root_hpa)
 {
 	u64 eptp = construct_eptp(root_hpa);
 
